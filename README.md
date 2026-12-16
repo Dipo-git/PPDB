@@ -1,59 +1,154 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistem Informasi Penerimaan Peserta Didik Baru (PPDB)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web PPDB untuk simulasi proses penerimaan siswa baru di SMK. Proyek ini dibuat sebagai tugas mata kuliah **Pemrograman 2**.
 
-## About Laravel
+## Tentang Aplikasi
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Aplikasi menyediakan alur pendaftaran online untuk calon siswa dan pengelolaan seleksi untuk panitia/admin. Pengguna dapat mendaftar dan masuk dengan peran siswa, sementara admin mengelola data serta memantau proses penerimaan.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Fitur
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Registrasi dan login calon siswa.
+- Pengisian formulir pendaftaran dan pemilihan jurusan.
+- Pengunggahan berkas persyaratan.
+- Informasi pembayaran dan pengunggahan bukti pembayaran.
+- Dashboard siswa untuk melihat status pendaftaran, seleksi, dan hasil.
+- Dashboard admin untuk mengelola jurusan dan data pendaftar.
+- Verifikasi berkas dan pembayaran oleh admin.
+- Pengelolaan jadwal seleksi, nilai, hasil seleksi, serta daftar ulang.
+- Halaman laporan pendaftaran.
 
-## Learning Laravel
+## Teknologi
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- PHP 8.2 atau lebih baru
+- Laravel 12
+- MySQL/MariaDB
+- Node.js dan npm
+- Vite dan Tailwind CSS
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Persiapan
 
-## Laravel Sponsors
+Pastikan perangkat sudah memiliki:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- [XAMPP](https://www.apachefriends.org/) dengan Apache, MySQL, dan ekstensi PHP `pdo_mysql` aktif.
+- [Composer](https://getcomposer.org/)
+- [Node.js LTS](https://nodejs.org/) beserta npm
+- Git, jika proyek belum tersedia di komputer
 
-### Premium Partners
+## Cara Menjalankan di Komputer Lokal
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### 1. Siapkan proyek dan database
 
-## Contributing
+Jika belum mengunduh proyek:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+git clone <URL_REPOSITORY>
+cd PPDB
+```
 
-## Code of Conduct
+Jalankan Apache dan MySQL dari XAMPP, lalu buka phpMyAdmin di `http://localhost/phpmyadmin` dan buat database bernama `ppdb`.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 2. Pasang dependensi
 
-## Security Vulnerabilities
+Dari folder proyek, jalankan:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+composer install
+npm install
+```
 
-## License
+### 3. Atur konfigurasi aplikasi
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Salin file konfigurasi contoh:
+
+```bash
+copy .env.example .env
+```
+
+Pada Windows PowerShell, bila perintah `copy` tidak tersedia, gunakan:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Buka `.env` dan sesuaikan konfigurasi aplikasi serta database lokal. Contoh untuk MySQL XAMPP dengan konfigurasi standar:
+
+```env
+APP_NAME="PPDB SMK 2026"
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://127.0.0.1:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=ppdb
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Jika MySQL XAMPP menggunakan kata sandi atau port berbeda, sesuaikan nilainya. Jangan mengunggah `.env` ke repository karena file ini dapat berisi konfigurasi dan rahasia lokal.
+
+### 4. Buat application key dan siapkan tabel
+
+```bash
+php artisan key:generate
+php artisan migrate --seed
+php artisan storage:link
+```
+
+Seeder membuat data jurusan dan akun demo. Perintah `migrate --seed` tidak menghapus data yang sudah ada. Hindari `migrate:fresh` pada database yang berisi data penting karena perintah tersebut menghapus semua tabel.
+
+### 5. Build aset dan jalankan aplikasi
+
+```bash
+npm run build
+php artisan serve
+```
+
+Buka alamat yang ditampilkan Artisan, biasanya `http://127.0.0.1:8000`. Untuk pengembangan frontend dengan Vite, jalankan `npm run dev` di terminal terpisah selama server Laravel berjalan.
+
+## Akun Demo
+
+Setelah menjalankan seeder, akun berikut dapat digunakan:
+
+| Peran | Username atau email | Kata sandi |
+|---|---|---|
+| Admin | `admin` atau `admin@ppdb.test` | `password` |
+| Siswa (sudah memiliki data pendaftaran demo) | `budi` atau `budi@ppdb.test` | `password` |
+| Siswa (akun baru demo) | `siti` atau `siti@ppdb.test` | `password123` |
+
+Akun admin juga dapat dibuka melalui `http://127.0.0.1:8000/admin/login`. Akun dan data demo hanya untuk pengujian lokal; ganti kata sandi dan jangan gunakan kredensial tersebut untuk aplikasi publik.
+
+## Panduan Penggunaan
+
+### Calon siswa
+
+1. Buka halaman utama, lalu pilih **Daftar Baru** untuk membuat akun, atau **Masuk Portal** jika sudah punya akun.
+2. Masuk ke dashboard siswa dan lengkapi formulir pendaftaran, termasuk data diri, sekolah asal, wali, dan pilihan jurusan.
+3. Unggah dokumen persyaratan pada menu berkas. Pantau status verifikasi dan perbaiki berkas jika diminta admin.
+4. Buka menu pembayaran untuk melihat tagihan, lalu unggah bukti pembayaran sesuai instruksi aplikasi.
+5. Setelah berkas dan pembayaran diproses, pantau dashboard untuk informasi jadwal seleksi, kartu peserta, dan pengumuman hasil.
+6. Jika dinyatakan diterima, lengkapi konfirmasi daftar ulang melalui menu daftar ulang.
+
+### Admin/panitia
+
+1. Masuk sebagai admin melalui halaman login admin menggunakan akun demo di atas.
+2. Gunakan dashboard untuk memantau pendaftar.
+3. Kelola jurusan dan kuotanya, lalu periksa data siswa, berkas, serta pembayaran pada menu yang tersedia.
+4. Atur jadwal seleksi, masukkan nilai, dan perbarui hasil seleksi.
+5. Pantau daftar ulang serta buka laporan untuk melihat rekapitulasi.
+
+## Pengujian
+
+Jalankan test aplikasi dengan:
+
+```bash
+php artisan test
+```
+
+## Catatan Repository
+
+- Jangan commit `.env`, kredensial, file upload siswa, atau database produksi.
+- Folder `vendor` dan `node_modules` tidak perlu diunggah; keduanya dapat dibuat ulang dengan Composer dan npm.
+- File hasil build frontend dibuat dengan `npm run build`.
