@@ -20,7 +20,7 @@ class UserSeeder extends Seeder
             [
                 'name' => 'Administrator PPDB',
                 'username' => 'admin',
-                'password' => Hash::make('admin123'),
+                'password' => Hash::make('password'),
                 'role' => 'admin',
                 'phone' => '081234567890',
             ]
@@ -32,7 +32,7 @@ class UserSeeder extends Seeder
             [
                 'name' => 'Budi Santoso',
                 'username' => 'budi',
-                'password' => Hash::make('password123'),
+                'password' => Hash::make('password'),
                 'role' => 'siswa',
                 'phone' => '082198765432',
             ]

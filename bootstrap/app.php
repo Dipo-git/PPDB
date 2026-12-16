@@ -15,6 +15,16 @@ return Application::configure(basePath: dirname(__DIR__))
             'role.admin' => \App\Http\Middleware\EnsureRoleIsAdmin::class,
             'role.siswa' => \App\Http\Middleware\EnsureRoleIsSiswa::class,
         ]);
+
+        $middleware->redirectTo(
+            guests: '/login',
+            users: function () {
+                if (auth()->check() && auth()->user()->isAdmin()) {
+                    return route('admin.dashboard');
+                }
+                return route('siswa.dashboard');
+            }
+        );
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

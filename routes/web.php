@@ -25,6 +25,15 @@ use Illuminate\Support\Facades\Route;
 */
 Route::get('/', [LandingController::class, 'index'])->name('landing');
 
+Route::get('/home', function () {
+    if (auth()->check()) {
+        return auth()->user()->isAdmin() 
+            ? redirect()->route('admin.dashboard') 
+            : redirect()->route('siswa.dashboard');
+    }
+    return redirect()->route('landing');
+})->name('home');
+
 /*
 |--------------------------------------------------------------------------
 | Authentication Routes
@@ -32,6 +41,7 @@ Route::get('/', [LandingController::class, 'index'])->name('landing');
 */
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+    Route::get('/admin/login', [AuthController::class, 'showAdminLoginForm'])->name('admin.login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.post');
     Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
     Route::post('/register', [AuthController::class, 'register'])->name('register.post');
@@ -75,9 +85,8 @@ Route::prefix('admin')->middleware(['auth', 'role.admin'])->name('admin.')->grou
     Route::get('/seleksi/hasil', [SeleksiController::class, 'hasil'])->name('seleksi.hasil');
     Route::put('/seleksi/hasil/{id}', [SeleksiController::class, 'updateHasil'])->name('seleksi.updateHasil');
 
-    // Daftar Ulang
-    Route::get('/daftar-ulang', [AdminDaftarUlangController::class, 'index'])->name('daftar-ulang.index');
-    Route::put('/daftar-ulang/{id}', [AdminDaftarUlangController::class, 'verify'])->name('daftar-ulang.verify');
+    // Daftar Ulang Admin (Dialihkan ke Hasil Seleksi)
+    Route::redirect('/daftar-ulang', '/admin/seleksi/hasil')->name('daftar-ulang.index');
 
     // Laporan
     Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');

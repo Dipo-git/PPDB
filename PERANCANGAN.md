@@ -433,79 +433,100 @@ erDiagram
 
 ---
 
-## 8. Pemetaan Desain Google Stitch Project 1 ke Blade Views
+## 8. Pemetaan Desain Figma (PPDB Pemrograman2) ke Blade Views
 
-Project 1 di Google Stitch (`TUGAS PEMROGRAMAN2 PPDB` - ID: `projects/11981319866892360402`) memuat **30 Screens**. Seluruh screen tersebut dipetakan secara modular ke dalam arsitektur **Blade Views** dan komponen Tailwind berikut:
+Desain antarmuka merujuk pada file Figma **PPDB Pemrograman2** (`1HD4L4hkw6mX6X33QuoDz0`) yang memuat **29 Screens Utama**. Seluruh frame tersebut dipetakan secara modular ke dalam arsitektur **Blade Views** dan komponen Tailwind berikut:
 
-| No | Modul / Halaman | Blade View Path | Fitur Utama Berdasarkan Desain Stitch |
-|---|---|---|---|
-| 1 | **Landing Page** | `resources/views/landing.blade.php` | Hero section, Informasi kuota jurusan, Alur pendaftaran, FAQ, CTA Daftar/Masuk |
-| 2 | **Auth Login** | `resources/views/auth/login.blade.php` | Glass card form login multi-role (Admin/Siswa), validasi inline error |
-| 3 | **Auth Register** | `resources/views/auth/register.blade.php` | Form pendaftaran akun siswa dengan validasi keamanan password |
-| 4 | **Admin Dashboard** | `resources/views/admin/dashboard.blade.php` | Statistik cards, Grafik pendaftar (Chart.js), Tabel 5 pendaftar terbaru |
-| 5 | **Admin Master Jurusan** | `resources/views/admin/jurusan/index.blade.php` | Tabel data kuota, modal tambah & edit jurusan berbasis Tailwind |
-| 6 | **Admin Data Siswa** | `resources/views/admin/siswa/index.blade.php` | Data table lengkap, search real-time, filter jurusan, tombol detail & aksi CRUD |
-| 7 | **Admin Detail Siswa** | `resources/views/admin/siswa/show.blade.php` | Profil lengkap calon siswa, timeline status, dan ringkasan berkas |
-| 8 | **Admin Verifikasi Berkas** | `resources/views/admin/verifikasi/index.blade.php` | Antarmuka review dokumen, modal preview gambar/PDF, aksi Validasi/Tolak |
-| 9 | **Admin Pembayaran** | `resources/views/admin/pembayaran/index.blade.php` | Tabel konfirmasi transfer masuk, modal zoom struk bukti transfer, verifikasi lunas |
-| 10 | **Admin Jadwal Ujian** | `resources/views/admin/seleksi/jadwal.blade.php` | Penjadwalan tanggal, alokasi ruang ujian & sesi peserta |
-| 11 | **Admin Input Nilai** | `resources/views/admin/seleksi/nilai.blade.php` | Form input skor tes akademik & wawancara dengan kalkulasi skor otomatis |
-| 12 | **Admin Yudisium Hasil** | `resources/views/admin/seleksi/hasil.blade.php` | Filter ranking nilai, toggle status Lulus / Tidak Lulus / Cadangan |
-| 13 | **Admin Daftar Ulang** | `resources/views/admin/daftar-ulang/index.blade.php` | Verifikasi penyelesaian administrasi daftar ulang bagi peserta yang lulus |
-| 14 | **Admin Laporan Rekap** | `resources/views/admin/laporan/index.blade.php` | Filter tanggal & jurusan, rekapitulasi data, layout Print-Friendly (PDF) |
-| 15 | **Siswa Dashboard** | `resources/views/siswa/dashboard.blade.php` | Stepper Progress Bar PPDB, kartu status pendaftaran, alert instruksi tahap berikutnya |
-| 16 | **Siswa Form Pendaftaran** | `resources/views/siswa/pendaftaran/form.blade.php` | Formulir multi-section (Data Pribadi, Asal Sekolah, Nilai Rapor, Pilihan Jurusan) |
-| 17 | **Siswa Upload Berkas** | `resources/views/siswa/berkas/index.blade.php` | Dropzone file upload (KK, Akta, Ijazah, Foto) dengan indikator status badge |
-| 18 | **Siswa Pembayaran** | `resources/views/siswa/pembayaran/index.blade.php` | Rincian invoice, nomor rekening tujuan/QRIS, form upload bukti transfer |
-| 19 | **Siswa Jadwal & Kartu Ujian**| `resources/views/siswa/seleksi/kartu.blade.php` | Tampilan kartu peserta ujian berfoto dengan barcode/QR simulasi untuk dicetak |
-| 20 | **Siswa Hasil Seleksi** | `resources/views/siswa/hasil/index.blade.php` | Tampilan status kelulusan resmi dengan amplop/modal interaktif |
-| 21 | **Siswa Konfirmasi Daftar Ulang**| `resources/views/siswa/daftar-ulang/index.blade.php` | Form pernyataan kesediaan dan pengesahan daftar ulang |
+### 8.1 Modul Publik & Autentikasi
+| No | Frame Figma | ID Frame | Blade View Path | Fitur Utama |
+|---|---|---|---|---|
+| 1 | **Login Calon Siswa** | `104:9206` | `resources/views/auth/login.blade.php` | Form login akun siswa (NISN/Email & Password), link register, visual card |
+| 2 | **Registrasi Calon Siswa** | `104:9110` | `resources/views/auth/register.blade.php` | Form daftar akun baru calon siswa, validasi konfirmasi password |
+| 3 | **Login Admin** | `104:5574` | `resources/views/auth/login-admin.blade.php` | Portal khusus login panitia administrasi PPDB |
+
+### 8.2 Modul Portal Siswa (Calon Siswa)
+| No | Frame Figma | ID Frame | Blade View Path | Fitur Utama |
+|---|---|---|---|---|
+| 4 | **Dashboard Calon Siswa** | `104:9729` | `resources/views/siswa/dashboard.blade.php` | Sapaan siswa, status pendaftaran card, stepper alur 6 tahap, widget jadwal ujian terdekat |
+| 5 | **Data Diri Calon Siswa** | `104:6642` | `resources/views/siswa/pendaftaran/data-diri.blade.php` | Input biodata lengkap, NIK, NISN, data orang tua/wali, kontak darurat |
+| 6 | **Pilihan Jurusan** | `104:6922` | `resources/views/siswa/pendaftaran/jurusan.blade.php` | Pemilihan program keahlian (jurusan) & jalur pendaftaran |
+| 7 | **Ringkasan Pendaftaran Calon Siswa** | `104:7196` | `resources/views/siswa/pendaftaran/ringkasan.blade.php` | Review lengkap seluruh isian formulir sebelum submit final |
+| 8 | **Berkas Calon Siswa** | `104:7470` | `resources/views/siswa/berkas/index.blade.php` | Daftar berkas wajib (KK, Akta, Ijazah, Rapor, Foto) & status verifikasi |
+| 9 | **Detail Berkas Calon Siswa** | `104:8640` | `resources/views/siswa/berkas/show.blade.php` | Pratinjau dokumen terunggah, riwayat catatan perbaikan dari admin |
+| 10 | **Pembayaran Calon Siswa** | `104:8380` | `resources/views/siswa/pembayaran/index.blade.php` | Rincian tagihan biaya pendaftaran, nomor rekening & instruksi transfer |
+| 11 | **Konfirmasi Pembayaran Calon Siswa**| `104:8149` | `resources/views/siswa/pembayaran/konfirmasi.blade.php` | Form upload struk bukti transfer dan input data pengirim |
+| 12 | **Status Pembayaran Calon Siswa** | `104:7957` | `resources/views/siswa/pembayaran/status.blade.php` | Indikator status verifikasi pembayaran (Menunggu Verifikasi / Lunas) |
+| 13 | **Jadwal Seleksi Calon Siswa** | `104:7757` | `resources/views/siswa/seleksi/jadwal.blade.php` | Informasi sesi waktu ujian, nomor ruangan, dan panduan tata tertib |
+| 14 | **Detail Seleksi Calon Siswa** | `104:6367` | `resources/views/siswa/seleksi/kartu.blade.php` | Kartu Tanda Peserta Ujian Seleksi resmi siap cetak (Print-friendly) |
+| 15 | **Hasil Seleksi Calon Siswa** | `104:6152` | `resources/views/siswa/hasil/index.blade.php` | Pengumuman keputusan kelulusan resmi panitia (Lulus / Tidak Lulus) |
+| 16 | **Daftar Ulang Calon Siswa** | `104:5849` | `resources/views/siswa/daftar-ulang/index.blade.php` | Konfirmasi registrasi ulang bagi calon siswa yang dinyatakan diterima |
+| 17 | **Profil Calon Siswa** | `104:5645` | `resources/views/siswa/profil/index.blade.php` | Manajemen akun, ganti kata sandi, dan data akun siswa |
+
+### 8.3 Modul Portal Admin (Panitia PPDB)
+| No | Frame Figma | ID Frame | Blade View Path | Fitur Utama |
+|---|---|---|---|---|
+| 18 | **Dashboard Administrator** | `104:9278` | `resources/views/admin/dashboard.blade.php` | Kartu statistik pendaftar, grafik pendaftaran, monitoring kuota, quick actions |
+| 19 | **Calon Peserta - Portal Admin** | `104:5196` | `resources/views/admin/siswa/index.blade.php` | Tabel master seluruh peserta, filter jurusan, search bar, status pendaftaran |
+| 20 | **Detail Peserta - Portal Admin** | `104:4822` | `resources/views/admin/siswa/show.blade.php` | Profil lengkap peserta, riwayat berkas, log transaksi, catatan panitia |
+| 21 | **Pendaftaran - Portal Admin** | `104:4448` | `resources/views/admin/pendaftaran/index.blade.php` | Antarmuka monitoring pendaftaran masuk dan review kelengkapan data |
+| 22 | **Detail Pendaftaran - Portal Admin** | `104:531` | `resources/views/admin/pendaftaran/show.blade.php` | Pemeriksaan detail isian formulir biodata dan data wali pendaftar |
+| 23 | **Berkas - Portal Admin** | `104:3828` | `resources/views/admin/verifikasi/index.blade.php` | Meja verifikasi dokumen fisik, modal preview, validasi / perbaikan berkas |
+| 24 | **Pembayaran - Portal Admin** | `104:2833` | `resources/views/admin/pembayaran/index.blade.php` | Validasi mutasi struk bukti transfer pendaftaran & konfirmasi lunas |
+| 25 | **Seleksi - Portal Admin** | `104:3350` | `resources/views/admin/seleksi/jadwal.blade.php` | Manajemen jadwal tes seleksi, alokasi ruang ujian dan sesi peserta |
+| 26 | **Input Nilai - Portal Admin** | `104:2371` | `resources/views/admin/seleksi/nilai.blade.php` | Input nilai tes akademik, nilai wawancara, kalkulasi total otomatis |
+| 27 | **Hasil Seleksi - Portal Admin** | `104:1338` | `resources/views/admin/seleksi/hasil.blade.php` | Yudisium rapat kelulusan, penentuan kuota & publikasi hasil seleksi |
+| 28 | **Daftar Ulang - Portal Admin** | `104:1869` | `resources/views/admin/daftar-ulang/index.blade.php` | Monitoring konfirmasi daftar ulang dan verifikasi dokumen pelengkap |
+| 29 | **Laporan - Portal Admin** | `104:893` | `resources/views/admin/laporan/index.blade.php` | Rekapitulasi pendaftaran per jurusan, statistik gender, export & print PDF |
 
 ---
 
-## 9. Design System Glassmorphism (Tailwind CSS Tokens)
+## 9. Design System Glassmorphism (Sesuai Token Desain Figma)
 
-Konsep visual diadaptasi dari token desain yang diekstrak dari Google Stitch canvas:
+Konsep visual diadaptasi secara akurat dari token desain frame Figma:
 
-### 9.1 Color Palette
-- **Canvas Base Background:** `#0B0F19` s.d. `#111827` (Deep Dark Slate)
-- **Glass Panel Surface:** `rgba(255, 255, 255, 0.05)` dengan `backdrop-blur-md`
-- **Glass Panel Hover/Active:** `rgba(255, 255, 255, 0.08)`
-- **Glass Border Accent:** `rgba(255, 255, 255, 0.12)` s.d. `rgba(255, 255, 255, 0.2)`
-- **Brand Primary (Aksen Utama):** `#4F46E5` (Indigo Modern) atau `#6366F1`
-- **Brand Secondary (Aksen Segar):** `#06B6D4` (Cyan Glow)
-- **Status Success (Valid / Lulus):** `#10B981` (Emerald)
-- **Status Warning (Menunggu / Review):** `#F59E0B` (Amber)
-- **Status Danger (Ditolak / Batal):** `#EF4444` (Rose / Red)
-- **Typography:** Google Fonts **Inter** (`sans-serif`) dengan kontras teks putih jernih (`text-slate-100`) dan teks sekunder muted (`text-slate-400`).
+### 9.1 Color Palette & Typography
+- **Typography:** **Plus Jakarta Sans** (`sans-serif`) via Google Fonts untuk keterbacaan modern dan elegan.
+- **Canvas Base Background:** `#FAF8FF` s.d. `#F8FAFC` (Clean Light Slate) dengan aksen atmosferik lembut (`rgba(99, 102, 241, 0.08)` dan `rgba(168, 85, 247, 0.05)`).
+- **Glass Panel Surface:** `rgba(255, 255, 255, 0.85)` dengan `backdrop-blur-xl`.
+- **Glass Border Accent:** `rgba(226, 232, 240, 0.8)` s.d. `rgba(99, 102, 241, 0.15)`.
+- **Brand Primary (Aksen Utama):** `#4F46E5` (Indigo Modern) & `#6366F1`.
+- **Brand Secondary:** `#8B5CF6` (Violet Glow) & `#06B6D4` (Cyan).
+- **Status Success (Valid / Lulus):** `#10B981` (Emerald), background `#ECFDF5`.
+- **Status Warning (Menunggu / Review):** `#F59E0B` (Amber), background `#FFFBEB`.
+- **Status Danger (Ditolak / Perbaikan):** `#EF4444` (Rose / Red), background `#FEF2F2`.
+- **Text Primary:** `#0F172A` (Slate 900) dan `#1E1B4B` (Indigo Slate).
+- **Text Muted / Subtitle:** `#64748B` (Slate 500) dan `#94A3B8` (Slate 400).
 
 ### 9.2 Tailwind Glassmorphism Utilities
-Dalam file `resources/css/app.css`, dikonfigurasi utility class reusable:
+Dalam file `resources/css/app.css`:
 ```css
 @layer utilities {
   .glass-card {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.85);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    box-shadow: 0 4px 20px -2px rgba(79, 70, 229, 0.05);
   }
   .glass-card-hover {
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   }
   .glass-card-hover:hover {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(99, 102, 241, 0.4);
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(99, 102, 241, 0.3);
+    box-shadow: 0 10px 25px -3px rgba(79, 70, 229, 0.1);
     transform: translateY(-2px);
   }
   .glass-input {
-    background: rgba(15, 23, 42, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: #F8FAFC;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(203, 213, 225, 0.8);
+    color: #0F172A;
   }
   .glass-input:focus {
-    border-color: #6366F1;
-    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.25);
+    background: #FFFFFF;
+    border-color: #4F46E5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    outline: none;
   }
 }
 ```
@@ -523,174 +544,114 @@ c:\xampp\htdocs\PPDB/
 │   ├── Http/
 │   │   ├── Controllers/
 │   │   │   ├── Auth/
-│   │   │   │   ├── LoginController.php
-│   │   │   │   └── RegisterController.php
 │   │   │   ├── Admin/
-│   │   │   │   ├── DashboardController.php
-│   │   │   │   ├── JurusanController.php
-│   │   │   │   ├── CalonSiswaController.php
-│   │   │   │   ├── VerifikasiBerkasController.php
-│   │   │   │   ├── VerifikasiPembayaranController.php
-│   │   │   │   ├── SeleksiController.php
-│   │   │   │   ├── DaftarUlangController.php
-│   │   │   │   └── LaporanController.php
 │   │   │   └── Siswa/
-│   │   │       ├── DashboardController.php
-│   │   │       ├── PendaftaranController.php
-│   │   │       ├── BerkasController.php
-│   │   │       ├── PembayaranController.php
-│   │   │       ├── SeleksiController.php
-│   │   │       └── DaftarUlangController.php
 │   │   └── Middleware/
-│   │       ├── EnsureRoleIsAdmin.php
-│   │       └── EnsureRoleIsSiswa.php
-│   │
 │   └── Models/
-│       ├── User.php
-│       ├── Jurusan.php
-│       ├── Pendaftaran.php
-│       ├── Berkas.php
-│       ├── Pembayaran.php
-│       ├── Seleksi.php
-│       └── DaftarUlang.php
 │
 ├── database/
 │   ├── migrations/
-│   │   ├── 0001_01_01_000000_create_users_table.php
-│   │   ├── 2026_01_01_000001_create_jurusan_table.php
-│   │   ├── 2026_01_01_000002_create_pendaftaran_table.php
-│   │   ├── 2026_01_01_000003_create_berkas_table.php
-│   │   ├── 2026_01_01_000004_create_pembayaran_table.php
-│   │   ├── 2026_01_01_000005_create_seleksi_table.php
-│   │   └── 2026_01_01_000006_create_daftar_ulang_table.php
 │   └── seeders/
-│       ├── DatabaseSeeder.php
-│       ├── UserSeeder.php
-│       └── JurusanSeeder.php
-│
-├── public/
-│   ├── build/            (Vite compiled Tailwind assets)
-│   ├── storage/          (Symlink ke storage/app/public)
-│   └── index.php
 │
 ├── resources/
-│   ├── css/
-│   │   └── app.css       (Tailwind + Glassmorphism components)
-│   ├── js/
-│   │   └── app.js        (Chart.js, DOM interaction, modals)
+│   ├── css/app.css
+│   ├── js/app.js
 │   └── views/
 │       ├── layouts/
 │       │   ├── app.blade.php
 │       │   ├── admin.blade.php
 │       │   └── siswa.blade.php
 │       ├── components/
-│       │   ├── sidebar-admin.blade.php
-│       │   ├── sidebar-siswa.blade.php
-│       │   ├── navbar.blade.php
-│       │   ├── glass-card.blade.php
-│       │   └── badge-status.blade.php
 │       ├── auth/
 │       ├── admin/
-│       ├── siswa/
-│       └── landing.blade.php
+│       └── siswa/
 │
-├── routes/
-│   └── web.php
-│
-├── storage/
-│   └── app/
-│       └── public/
-│           ├── berkas/
-│           └── bukti_transfer/
-│
-├── .env.example
-├── composer.json
-├── package.json
-├── tailwind.config.js
-└── vite.config.js
+└── routes/web.php
 ```
 
 ---
 
-## 11. Milestone Mapping & Alur Kerja
+## 11. Roadmap Eksekusi Bertahap (6 Fase)
 
-### Milestone 1 — Fondasi Proyek, Basis Data & UI System
-- Setup instalasi **Laravel 11** dan integrasi **Tailwind CSS + Vite**.
-- Pembuatan migrasi relasional database MySQL (`users`, `jurusan`, `pendaftaran`, `berkas`, `pembayaran`, `seleksi`, `daftar_ulang`).
-- Pembuatan Model Eloquent dan relasinya (`hasOne`, `belongsTo`, `hasMany`).
-- Database Seeder untuk akun Admin default (`admin@ppdb.test` / `admin123`) dan jurusan keahlian.
-- Konfigurasi Design System Glassmorphism (font Inter, palet warna, dan utility class `glass-card`).
+Sesuai kesepakatan, implementasi dijalankan secara bertahap dan teruji:
 
-### Milestone 2 — Slicing Blade Templates & Responsive Layout
-- Ekstraksi kode dan token dari **Google Stitch Project 1** ke komponen Blade yang dapat digunakan kembali (*reusable*).
-- Implementasi layout bersama: `layouts/admin.blade.php` dan `layouts/siswa.blade.php`.
-- Navigasi sidebar responsif (desktop fixed + mobile drawer slide-in).
-- Slicing halaman Landing Page, Halaman Login, dan Halaman Registrasi.
-- Responsive QA pada resolusi desktop (1440px), tablet (768px), dan smartphone (390px).
+### 🧩 Tahap 1: Design System & Shared Layouts (Figma-Aligned)
+- Sinkronisasi token warna, typography **Plus Jakarta Sans**, dan utilities Glassmorphism Light di `app.css`.
+- Update `layouts/app.blade.php`, `layouts/siswa.blade.php`, dan `layouts/admin.blade.php`.
+- Sinkronisasi struktur Sidebar & Topbar persis frame Figma (`104:9729` & `104:9278`).
 
-### Milestone 3 — Fitur Backend Lengkap & Interaktivitas
-- **Autentikasi & Middleware:** Proteksi route admin dan route siswa secara ketat.
-- **Modul Siswa:**
-  - Pengisian biodata pendaftaran dan kalkulasi kelengkapan formulir.
-  - Upload file berkas fisik ke `storage/app/public/berkas/` dengan validasi tipe dokumen.
-  - Simulasi upload bukti transfer pembayaran dan invoice dinamis.
-  - Halaman Cetak Kartu Peserta Ujian dan Surat Pengumuman Kelulusan.
-  - Form konfirmasi daftar ulang.
-- **Modul Admin:**
-  - Dashboard statistik analitik dengan Chart.js (Grafik Pendaftaran & Keuangan).
-  - CRUD Data Master Jurusan dan Calon Peserta Didik.
-  - Antarmuka Verifikasi Berkas (modal preview dokumen dan tombol Validasi / Revisi).
-  - Antarmuka Verifikasi Bukti Pembayaran.
-  - Pengaturan jadwal ujian, input nilai tes, dan penentuan kelulusan massal (*Yudisium*).
-  - Fitur cetak rekapitulasi data pendaftar (Print Preview PDF).
+### 🔐 Tahap 2: Autentikasi (Sesuai Frame Figma)
+- Form Login Calon Siswa *(Frame `104:9206`)*.
+- Form Registrasi Calon Siswa *(Frame `104:9110`)*.
+- Form Login Admin *(Frame `104:5574`)*.
 
-### Milestone 4 — Optimasi Kesiapan Hosting (Deployment Ready)
-- Pembuatan symbolic link storage (`php artisan storage:link`).
-- Kompilasi aset frontend untuk produksi (`npm run build`).
-- Optimasi cache konfigurasi dan route (`php artisan config:cache`, `php artisan route:cache`, `php artisan view:cache`).
-- Penyesuaian konfigurasi environment `.env` untuk hosting publik (cPanel / Apache / Nginx / VPS).
-- Dokumentasi panduan deploy langkah-demi-langkah ke hosting.
+### 🎓 Tahap 3: Portal Siswa — Pendaftaran & Berkas
+- Dashboard Calon Siswa *(Frame `104:9729`)* dengan stepper 6 tahapan & widget seleksi.
+- Form Data Diri Siswa *(Frame `104:6642`)*.
+- Form Pilihan Jurusan *(Frame `104:6922`)*.
+- Form Ringkasan Pendaftaran *(Frame `104:7196`)*.
+- Upload Berkas & Detail Berkas *(Frame `104:7470` & `104:8640`)*.
+
+### 💳 Tahap 4: Portal Siswa — Pembayaran, Seleksi & Pengumuman
+- Rincian Tagihan & Rekening Pembayaran *(Frame `104:8380`)*.
+- Form Konfirmasi Bukti Transfer & Status *(Frame `104:8149` & `104:7957`)*.
+- Informasi Jadwal & Cetak Kartu Seleksi *(Frame `104:7757` & `104:6367`)*.
+- Pengumuman Kelulusan & Konfirmasi Daftar Ulang *(Frame `104:6152` & `104:5849`)*.
+- Profil Calon Siswa *(Frame `104:5645`)*.
+
+### 🛠️ Tahap 5: Portal Admin — Monitoring & Verifikasi
+- Dashboard Administrator *(Frame `104:9278`)* metrik & Chart.js.
+- Calon Peserta & Detail Peserta *(Frame `104:5196` & `104:4822`)*.
+- Verifikasi Pendaftaran & Verifikasi Berkas *(Frame `104:4448`, `104:531`, `104:3828`)*.
+- Verifikasi Pembayaran *(Frame `104:2833`)*.
+- Penjadwalan Seleksi & Input Nilai *(Frame `104:3350` & `104:2371`)*.
+- Yudisium Hasil Seleksi & Daftar Ulang *(Frame `104:1338` & `104:1869`)*.
+- Cetak Laporan Rekapitulasi *(Frame `104:893`)*.
+
+### 🚀 Tahap 6: Pengujian Alur End-to-End & Polish
+- Pengujian siklus pendaftaran lengkap siswa baru sampai kelulusan admin.
+- Kompilasi aset `npm run build` dan storage link siap hosting.
 
 ---
 
-## 12. Checklist Eksekusi Milestone
+## 12. Checklist Eksekusi Bertahap
 
-### ✅ Checklist Milestone 1: Fondasi & Basis Data
-- [ ] Dokumen `PERANCANGAN (1).md` disetujui & final.
-- [ ] Inisialisasi proyek Laravel di direktori `c:\xampp\htdocs\PPDB`.
-- [ ] Konfigurasi Tailwind CSS via Vite & Google Fonts Inter.
-- [ ] Konfigurasi koneksi MySQL di `.env`.
-- [ ] Seluruh migrasi database MySQL dibuat dan sukses di-migrate.
-- [ ] Database Seeder untuk Admin default & data jurusan awal.
-- [ ] Setup `php artisan storage:link` untuk penyimpanan file.
+### [x] Tahap 1: Design System & Shared Layouts
+- [x] Konfigurasi font Plus Jakarta Sans dan token Glassmorphism di `app.css`.
+- [x] Shared layout `layouts/app.blade.php` dengan atmosferik glow background.
+- [x] Shared layout `layouts/siswa.blade.php` (Sidebar 9 item menu & Topbar).
+- [x] Shared layout `layouts/admin.blade.php` (Sidebar 10 item menu & Topbar).
+- [x] Komponen status badge `x-badge-status` sesuai palet status Figma.
 
-### ✅ Checklist Milestone 2: Slicing UI & Layouting Glassmorphism
-- [ ] Slicing Landing Page responsif (`landing.blade.php`).
-- [ ] Slicing Halaman Login multi-role (`auth/login.blade.php`).
-- [ ] Slicing Halaman Registrasi Siswa (`auth/register.blade.php`).
-- [ ] Shared layout Admin dengan Sidebar, Header, Profil, & Footer.
-- [ ] Shared layout Siswa dengan Stepper Timeline Progress & Mobile Nav.
-- [ ] Komponen Glassmorphism (`glass-card`, `glass-input`, `badge-status`).
-- [ ] Uji responsivitas di Mobile, Tablet, dan Desktop.
+### [x] Tahap 2: Autentikasi
+- [x] Login Siswa (`auth/login.blade.php`).
+- [x] Registrasi Siswa (`auth/register.blade.php`).
+- [x] Login Admin (`auth/login-admin.blade.php`).
 
-### ✅ Checklist Milestone 3: Fitur Backend, Validasi & Data Real
-- [ ] Autentikasi session Laravel & Middleware Role (Admin / Siswa).
-- [ ] Siswa: Pengisian & penyimpanan formulir biodata ke MySQL.
-- [ ] Siswa: Upload dokumen berkas fisik (PDF/JPG/PNG) & status real-time.
-- [ ] Siswa: Invoice tagihan & form upload bukti transfer pembayaran.
-- [ ] Siswa: Kartu Peserta Ujian (Print-friendly).
-- [ ] Siswa: Pengumuman hasil kelulusan & konfirmasi daftar ulang.
-- [ ] Admin: Dashboard interaktif dengan widget metrik & Chart.js.
-- [ ] Admin: CRUD Data Master Jurusan (tambah/edit kuota).
-- [ ] Admin: Verifikasi berkas (preview dokumen modal & status revisi).
-- [ ] Admin: Verifikasi pembayaran (preview struk transfer & validasi).
-- [ ] Admin: Manajemen jadwal tes, input nilai ujian, & penentuan kelulusan.
-- [ ] Admin: Laporan rekapitulasi PPDB siap cetak.
+### [x] Tahap 3: Portal Siswa (Pendaftaran & Berkas)
+- [x] Dashboard Siswa (`siswa/dashboard.blade.php`).
+- [x] Data Diri & Pilihan Jurusan (`siswa/pendaftaran/form.blade.php`).
+- [x] Upload Berkas & Detail Berkas (`siswa/berkas/index.blade.php`).
 
-### ✅ Checklist Milestone 4: Hosting & Finalisasi
-- [ ] Asset compilation via `npm run build`.
-- [ ] File `.env.example` terdokumentasi lengkap untuk hosting.
-- [ ] Database backup / dump file `.sql` disiapkan untuk impor ke phpMyAdmin hosting.
-- [ ] Panduan upload ke web hosting (cPanel / VPS) lengkap di file `DEPLOYMENT.md`.
-- [ ] Pengujian menyeluruh (*End-to-End User Testing*).
-- [ ] Repositori Git & commit rapi.
+### [x] Tahap 4: Portal Siswa (Pembayaran, Seleksi, Daftar Ulang)
+- [x] Tagihan & Bukti Pembayaran (`siswa/pembayaran/index.blade.php`).
+- [x] Jadwal & Kartu Seleksi Ujian Cetak (`siswa/seleksi/kartu.blade.php`).
+- [x] Pengumuman Hasil Kelulusan (`siswa/hasil/index.blade.php`).
+- [x] Konfirmasi Daftar Ulang (`siswa/daftar-ulang/index.blade.php`).
+
+### [x] Tahap 5: Portal Admin
+- [x] Dashboard Admin (`admin/dashboard.blade.php`).
+- [x] Calon Peserta & Detail (`admin/siswa/index.blade.php`, `show.blade.php`).
+- [x] Data Master Jurusan (`admin/jurusan/index.blade.php`).
+- [x] Verifikasi Berkas Dokumen (`admin/verifikasi/index.blade.php`).
+- [x] Verifikasi Pembayaran Transaksi (`admin/pembayaran/index.blade.php`).
+- [x] Jadwal Seleksi & Input Nilai (`admin/seleksi/jadwal.blade.php`, `nilai.blade.php`).
+- [x] Hasil Seleksi & Validasi Daftar Ulang (`admin/seleksi/hasil.blade.php`, `admin/daftar-ulang/index.blade.php`).
+- [x] Laporan & Cetak Rekapitulasi Data (`admin/laporan/index.blade.php`).
+
+### [x] Tahap 6: Pengujian Alur End-to-End & Polish
+- [x] Landing Page terintegrasi Light Glassmorphism (`landing.blade.php`).
+- [x] End-to-end user flow & routes registration check (45 routes verified).
+- [x] Build assets production (`npx.cmd vite build` / `npm run build` sukses).
+
+

@@ -12,7 +12,8 @@ class DaftarUlangController extends Controller
     public function index()
     {
         $user = Auth::user();
-        $pendaftaran = $user->pendaftaran()->with(['jurusan', 'seleksi', 'daftarUlang'])->first();
+        $pendaftaran = $user->getOrCreatePendaftaran();
+        $pendaftaran->loadMissing(['jurusan', 'seleksi', 'daftarUlang']);
         $daftarUlang = $pendaftaran?->daftarUlang;
 
         return view('siswa.daftar-ulang.index', compact('pendaftaran', 'daftarUlang'));
@@ -26,7 +27,7 @@ class DaftarUlangController extends Controller
         ]);
 
         $user = Auth::user();
-        $pendaftaran = $user->pendaftaran;
+        $pendaftaran = $user->getOrCreatePendaftaran();
 
         if ($pendaftaran?->seleksi?->hasil !== 'lulus') {
             return back()->with('error', 'Hanya peserta yang dinyatakan LULUS yang dapat melakukan daftar ulang.');

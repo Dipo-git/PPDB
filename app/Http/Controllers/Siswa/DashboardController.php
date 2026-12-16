@@ -11,7 +11,8 @@ class DashboardController extends Controller
     public function index()
     {
         $user = Auth::user();
-        $pendaftaran = $user->pendaftaran()->with(['jurusan', 'berkas', 'pembayaran', 'seleksi', 'daftarUlang'])->first();
+        $pendaftaran = $user->getOrCreatePendaftaran();
+        $pendaftaran->loadMissing(['jurusan', 'berkas', 'pembayaran', 'seleksi', 'daftarUlang']);
 
         // Calculate progress percentage
         $progress = 15; // default since account created

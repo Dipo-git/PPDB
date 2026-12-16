@@ -12,7 +12,7 @@ class PendaftaranController extends Controller
     public function showForm()
     {
         $user = Auth::user();
-        $pendaftaran = $user->pendaftaran;
+        $pendaftaran = $user->getOrCreatePendaftaran();
         $jurusan = Jurusan::where('is_active', true)->get();
 
         return view('siswa.pendaftaran.form', compact('user', 'pendaftaran', 'jurusan'));
@@ -21,12 +21,11 @@ class PendaftaranController extends Controller
     public function updateForm(Request $request)
     {
         $user = Auth::user();
-        $pendaftaran = $user->pendaftaran;
+        $pendaftaran = $user->getOrCreatePendaftaran();
 
         $data = $request->validate([
             'jurusan_id' => ['required', 'exists:jurusan,id'],
-            'jalur' => ['required', 'in:reguler,prestasi,zonasi,afirmasi'],
-            'nik' => ['required', 'string', 'digits:16'],
+            'nik' => ['nullable', 'string', 'max:20'],
             'nisn' => ['required', 'string', 'digits:10'],
             'tempat_lahir' => ['required', 'string', 'max:100'],
             'tanggal_lahir' => ['required', 'date'],
@@ -38,11 +37,12 @@ class PendaftaranController extends Controller
             'no_wali' => ['required', 'string', 'max:20'],
         ]);
 
+        $data['jalur'] = 'reguler';
         $data['status_pendaftaran'] = 'diajukan';
         $data['tanggal_daftar'] = now()->toDateString();
 
         $pendaftaran->update($data);
 
-        return redirect()->route('siswa.dashboard')->with('success', 'Formulir pendaftaran berhasil disimpan dan diajukan!');
+        return redirect()->route('siswa.berkas.index')->with('success', 'Formulir pendaftaran berhasil disimpan! Silakan lengkapi berkas persyaratan.');
     }
 }

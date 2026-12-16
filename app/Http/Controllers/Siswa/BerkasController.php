@@ -13,7 +13,7 @@ class BerkasController extends Controller
     public function index()
     {
         $user = Auth::user();
-        $pendaftaran = $user->pendaftaran;
+        $pendaftaran = $user->getOrCreatePendaftaran();
         $berkas = $pendaftaran->berkas()->get()->keyBy('jenis_berkas');
 
         $jenisBerkas = [
@@ -29,40 +29,104 @@ class BerkasController extends Controller
 
     public function upload(Request $request)
     {
-        $request->validate([
-            'jenis_berkas' => ['required', 'in:kk,akta,ijazah,rapor,pas_foto'],
-            'file_dokumen' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:2048'], // max 2MB
-        ]);
-
         $user = Auth::user();
-        $pendaftaran = $user->pendaftaran;
-        $file = $request->file('file_dokumen');
-        $jenis = $request->input('jenis_berkas');
+        $pendaftaran = $user->getOrCreatePendaftaran();
 
-        // Check if existing file exists, delete it
-        $existing = Berkas::where('pendaftaran_id', $pendaftaran->id)->where('jenis_berkas', $jenis)->first();
-        if ($existing && Storage::disk('public')->exists($existing->file_path)) {
-            Storage::disk('public')->delete($existing->file_path);
+        $docTypes = [
+            'kk' => 'Kartu Keluarga (KK)',
+            'akta' => 'Akta Kelahiran',
+            'ijazah' => 'Ijazah / SKL Sementara',
+            'rapor' => 'Rapor Semester 1 - 5',
+            'pas_foto' => 'Pas Foto 3x4',
+        ];
+
+        // 1. Backward compatibility: if single file upload is requested
+        if ($request->has('jenis_berkas') && $request->hasFile('file_dokumen')) {
+            $request->validate([
+                'jenis_berkas' => ['required', 'in:kk,akta,ijazah,rapor,pas_foto'],
+                'file_dokumen' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:2048'],
+            ]);
+
+            $file = $request->file('file_dokumen');
+            $jenis = $request->input('jenis_berkas');
+
+            $existing = Berkas::where('pendaftaran_id', $pendaftaran->id)->where('jenis_berkas', $jenis)->first();
+            if ($existing && Storage::disk('public')->exists($existing->file_path)) {
+                Storage::disk('public')->delete($existing->file_path);
+            }
+
+            $path = $file->store('berkas', 'public');
+            Berkas::updateOrCreate(
+                ['pendaftaran_id' => $pendaftaran->id, 'jenis_berkas' => $jenis],
+                [
+                    'file_path' => $path,
+                    'original_name' => $file->getClientOriginalName(),
+                    'mime_type' => $file->getClientMimeType(),
+                    'file_size' => $file->getSize(),
+                    'status_verifikasi' => 'menunggu',
+                    'catatan' => null,
+                ]
+            );
+
+            if ($pendaftaran->berkas()->count() >= 5 && $pendaftaran->status_pendaftaran === 'draft') {
+                $pendaftaran->update(['status_pendaftaran' => 'diajukan']);
+            }
+
+            return back()->with('success', 'Berkas ' . ($docTypes[$jenis] ?? strtoupper($jenis)) . ' berhasil diunggah!');
         }
 
-        // Store new file in storage/app/public/berkas/
-        $path = $file->store('berkas', 'public');
+        // 2. Batch upload for all 5 documents at once
+        $rules = [];
+        foreach (array_keys($docTypes) as $type) {
+            if ($request->hasFile("berkas.$type")) {
+                $rules["berkas.$type"] = ['file', 'mimes:pdf,jpg,jpeg,png', 'max:2048'];
+            }
+        }
+        $request->validate($rules);
 
-        Berkas::updateOrCreate(
-            [
-                'pendaftaran_id' => $pendaftaran->id,
-                'jenis_berkas' => $jenis,
-            ],
-            [
-                'file_path' => $path,
-                'original_name' => $file->getClientOriginalName(),
-                'mime_type' => $file->getClientMimeType(),
-                'file_size' => $file->getSize(),
-                'status_verifikasi' => 'menunggu',
-                'catatan' => null,
-            ]
-        );
+        // Process uploaded files
+        if ($request->hasFile('berkas')) {
+            foreach ($request->file('berkas') as $type => $file) {
+                if (isset($docTypes[$type]) && $file->isValid()) {
+                    $existing = Berkas::where('pendaftaran_id', $pendaftaran->id)->where('jenis_berkas', $type)->first();
+                    if ($existing && Storage::disk('public')->exists($existing->file_path)) {
+                        Storage::disk('public')->delete($existing->file_path);
+                    }
 
-        return back()->with('success', 'Berkas ' . strtoupper($jenis) . ' berhasil diunggah!');
+                    $path = $file->store('berkas', 'public');
+                    Berkas::updateOrCreate(
+                        ['pendaftaran_id' => $pendaftaran->id, 'jenis_berkas' => $type],
+                        [
+                            'file_path' => $path,
+                            'original_name' => $file->getClientOriginalName(),
+                            'mime_type' => $file->getClientMimeType(),
+                            'file_size' => $file->getSize(),
+                            'status_verifikasi' => 'menunggu',
+                            'catatan' => null,
+                        ]
+                    );
+                }
+            }
+        }
+
+        // Check completeness across all 5 mandatory documents
+        $existingKeys = $pendaftaran->berkas()->pluck('jenis_berkas')->toArray();
+        $missing = [];
+        foreach ($docTypes as $key => $title) {
+            if (!in_array($key, $existingKeys)) {
+                $missing[] = $title;
+            }
+        }
+
+        if (count($missing) > 0) {
+            return back()->with('error', 'Dokumen belum lengkap! Terdapat ' . count($missing) . ' berkas yang belum diisi: ' . implode(', ', $missing) . '. Harap pilih dan lengkapi seluruh berkas.');
+        }
+
+        // All 5 files are now present
+        if ($pendaftaran->status_pendaftaran === 'draft') {
+            $pendaftaran->update(['status_pendaftaran' => 'diajukan']);
+        }
+
+        return back()->with('success', 'Selamat! Seluruh 5 berkas persyaratan berhasil disimpan dan diajukan untuk verifikasi panitia.');
     }
 }

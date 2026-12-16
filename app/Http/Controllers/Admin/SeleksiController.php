@@ -12,12 +12,36 @@ class SeleksiController extends Controller
 {
     public function jadwal(Request $request)
     {
-        $seleksiList = Seleksi::with(['pendaftaran.user', 'pendaftaran.jurusan'])->latest()->paginate(15);
-        return view('admin.seleksi.jadwal', compact('seleksiList'));
+        $statusBayar = $request->query('status_bayar', 'terverifikasi');
+
+        $query = Seleksi::with(['pendaftaran.user', 'pendaftaran.jurusan', 'pendaftaran.pembayaran'])->latest();
+
+        if ($statusBayar === 'terverifikasi') {
+            $query->whereHas('pendaftaran.pembayaran', function ($q) {
+                $q->where('status', 'terverifikasi');
+            });
+        }
+
+        $seleksiList = $query->paginate(15)->withQueryString();
+
+        $countLunas = Seleksi::whereHas('pendaftaran.pembayaran', function ($q) {
+            $q->where('status', 'terverifikasi');
+        })->count();
+
+        $countSemua = Seleksi::count();
+
+        return view('admin.seleksi.jadwal', compact('seleksiList', 'statusBayar', 'countLunas', 'countSemua'));
     }
 
     public function updateJadwal(Request $request, $id)
     {
+        $seleksi = Seleksi::with('pendaftaran.pembayaran')->findOrFail($id);
+
+        // Validasi: Calon siswa harus sudah membayar lunas sebelum dijadwalkan
+        if ($seleksi->pendaftaran?->pembayaran?->status !== 'terverifikasi') {
+            return back()->with('error', 'Gagal mengatur jadwal! Calon siswa ini belum diverifikasi lunas pembayarannya.');
+        }
+
         $data = $request->validate([
             'jadwal_ujian' => ['required', 'date'],
             'ruangan' => ['required', 'string', 'max:50'],
@@ -25,7 +49,6 @@ class SeleksiController extends Controller
             'status_kehadiran' => ['required', 'in:terjadwal,hadir,tidak_hadir'],
         ]);
 
-        $seleksi = Seleksi::findOrFail($id);
         $seleksi->update($data);
 
         return back()->with('success', 'Jadwal & presensi ujian peserta berhasil diperbarui!');
